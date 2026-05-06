@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A note for you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+
+    <!-- Form view -->
+    <section id="form-view" class="view" hidden>
+      <header class="hero">
+        <h1>Make a birthday wish</h1>
+        <p class="lede">Fill in a few details, get a shareable link to send your friend.</p>
+      </header>
+
+      <form id="wish-form" class="card" novalidate>
+        <label class="field">
+          <span>Their name</span>
+          <input type="text" name="name" required maxlength="60" autocomplete="off" placeholder="e.g. Alice" />
+        </label>
+
+        <label class="field">
+          <span>Date of birth</span>
+          <input type="date" name="dob" required />
+        </label>
+
+        <label class="field">
+          <span>Your message</span>
+          <textarea name="msg" required maxlength="500" rows="5" placeholder="Have an amazing day filled with cake and laughter!"></textarea>
+          <small id="msg-count" class="hint">0 / 500</small>
+        </label>
+
+        <fieldset class="field palettes">
+          <legend>Color theme</legend>
+          <div class="palette-grid">
+            <label class="palette-card">
+              <input type="radio" name="palette" value="1" checked />
+              <span class="palette-strip" aria-hidden="true">
+                <span style="background:#0A3323"></span>
+                <span style="background:#105666"></span>
+                <span style="background:#839958"></span>
+                <span style="background:#D3968C"></span>
+                <span style="background:#F7F4D5"></span>
+              </span>
+              <span class="palette-label">Lily Pond</span>
+            </label>
+
+            <label class="palette-card">
+              <input type="radio" name="palette" value="2" />
+              <span class="palette-strip" aria-hidden="true">
+                <span style="background:#620607"></span>
+                <span style="background:#C63E4E"></span>
+                <span style="background:#E19184"></span>
+                <span style="background:#475B35"></span>
+                <span style="background:#F5F9E5"></span>
+              </span>
+              <span class="palette-label">Garden Romance</span>
+            </label>
+
+            <label class="palette-card">
+              <input type="radio" name="palette" value="3" />
+              <span class="palette-strip" aria-hidden="true">
+                <span style="background:#0A4152"></span>
+                <span style="background:#701B15"></span>
+                <span style="background:#E17426"></span>
+                <span style="background:#A4C0C1"></span>
+                <span style="background:#EDBA97"></span>
+              </span>
+              <span class="palette-label">Persian Dusk</span>
+            </label>
+
+            <label class="palette-card">
+              <input type="radio" name="palette" value="4" />
+              <span class="palette-strip" aria-hidden="true">
+                <span style="background:#30253E"></span>
+                <span style="background:#638872"></span>
+                <span style="background:#80B9B1"></span>
+                <span style="background:#94C7B4"></span>
+                <span style="background:#C3C88C"></span>
+              </span>
+              <span class="palette-label">Forest Sage</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="primary">Generate link</button>
+      </form>
+
+      <section id="result" class="card result" hidden>
+        <h2>Your shareable link</h2>
+        <p class="lede">Send this to the birthday person — opening it shows them the wish.</p>
+        <div class="link-row">
+          <input id="share-link" type="text" readonly />
+          <button type="button" id="copy-btn" class="secondary">Copy</button>
+        </div>
+        <div class="actions">
+          <a id="preview-link" target="_blank" rel="noopener" class="primary">Preview the wish</a>
+          <button type="button" id="reset-btn" class="link">Make another</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Wish view -->
+    <section id="wish-view" class="view" hidden>
+      <article class="wish-card">
+        <h1 class="wish-heading">
+          <span class="hb">Happy Birthday</span>
+          <span class="name" id="wish-name"></span>
+        </h1>
+        <p id="wish-age" class="age"></p>
+      </article>
+
+      <div class="banner" role="region" aria-label="Birthday message">
+        <div class="banner-track">
+          <span class="banner-text" id="wish-message-1"></span>
+          <span class="banner-text" id="wish-message-2" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="wish-actions">
+        <p class="footer">
+          <a id="create-own" href="./">Create your own &rarr;</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
